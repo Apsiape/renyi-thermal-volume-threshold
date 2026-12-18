@@ -1,0 +1,28 @@
+\section{Reproducing the finite calculations}\label{checks}
+\begingroup\small
+
+The page 1 archive includes four programs and their expected outputs. Run them from their directory with Python 3.13 and Node.js. Only standard libraries are needed.
+\begin{verbatim}
+python -I -B audit.py
+node --max-old-space-size=128 check.cjs
+python -I -B verify.py
+node --max-old-space-size=128 crosscheck.cjs
+\end{verbatim}
+
+\paragraph{Exact counts.}
+The first pair of programs grows subsets and deletes last vertices, respectively. On a $4\times4$ square the tree admits $5\,108\,103$ orders, and the whole grid admits $56\,408\,929\,328$ when counting choices of the facilitating parent. The second pair evaluates $\norm{(8K_4)^{15}f}^2$ by forward propagation and by the return moment of order $30$. Both give the integer
+\[
+ 1793918041506769209612872449375737380942248 .
+\]
+Returning walks through length 20, including length zero, number $20\,329$, $23\,546$ and $23\,695$ for $(L,s)=(6,2),(8,4),(9,3)$. The first three programs use root masks, explicit enumeration and a first-return recursion.
+
+\paragraph{Thermal examples.}
+The first pair uses decimal Taylor expansion with scaling and squaring and floating-point Jacobi rotations. The third program also uses integer powers of a shifted matrix followed by evaluation of a truncated exponential. For two sites per half with energy $96K$ on one edge and $\lambda=1/512$, testing nonvacuum gives $p_{11}\simeq1.04942\cdot10^{-10}$ and lift $9.52911\cdot10^9$. A three-position ladder has two data bits of excitation energy 48 per side, one flipped per edge, unit hopping and all 64 token configurations. Testing both excitations and a sole rightmost token gives lift $2.15814\cdot10^{10}$ over 1,024 states.
+
+\paragraph{Divergences.}
+For $64(P_A+P_B)-\lambda X_AX_B$ the last two programs use a Padé approximation with repeated squaring and analytic parity blocks, respectively. At $\lambda=1/512$ the basis divergence and sandwich at order three are about $11.09035$ and $11.09128$. At two the measured optimum is about $0.6931471810$. Its exponential is
+$\sum_{ij}2|\rho_{ij}|^2/(q_i+q_j)$ in an eigenbasis of $\sigma$ with eigenvalues $q_i$. Indeed the scalar quadratic variational formula for each outcome and operator Jensen for the square bound the measured sum by $\max_{X=X^\dagger}(2\Tr\rho X-\Tr\sigma X^2)$. Measuring in the maximizing eigenbasis attains it. The optimizer solves $\sigma X+X\sigma=2\rho$.
+
+\paragraph{One full plaquette.}
+The last pair also treats the local dimension $129$ rule at $R=1$ on a free $2\times2$ plaquette. Require the lane labels with links off, western flip only, western data excited, eastern data in vacuum and a single eastern token on each tested row. The other row is unrestricted in a marginal. The static data vacuum gives $(1+64e^{-100})^4$ before replacing moving blocks by their heat traces. Omitted static excitations cost at most $129^4e^{-g/2}$ in unnormalized traces. Splitting token parity gives two matrices of size 16 per type. Enumerating all $32^4$ occupied label assignments instead gives unsplit blocks of size 32. Both yield $p_A\simeq1.785\cdot10^{-182}$, $p_{11}\simeq1.115\cdot10^{-184}$ and lift $3.499\cdot10^{179}$. Thermal values are numerical diagnostics. They certify neither rounding intervals nor asymptotic growth.
+\endgroup

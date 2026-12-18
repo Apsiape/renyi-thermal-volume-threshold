@@ -1,0 +1,43 @@
+\section{Clustering and analytic pressure}\label{cluster}
+
+The large penalty for occupied sites now has a second use. It lets us control the thermodynamics of the same interaction, including the sum over all labels.
+
+\subsection{A gas of occupied components}
+Use a complex inverse temperature $w$ with $\Re w\ge1/2$. For a finite set $D$ with free boundary, the occupied sites split into nearest-neighbour connected components $S$. Every active edge or plaquette lies entirely in one component. Thus $Z_D(w)$ is a sum over families of disjoint, mutually nonadjacent connected sets, weighted by products of activities $a_w(S)$. These are the traces on $S$ over all occupied labels and qubits. The energy bound of Section~\ref{lattice} gives
+\begin{equation}\label{activity}
+                   |a_w(S)|\le(128e^{-99/2})^{|S|}.
+\end{equation}
+At most $16^m$ connected sets of size $m$ contain a given site. A depth-first traversal of a chosen spanning tree from that site takes $2m-2$ steps, each with at most four choices.
+
+Write $N[S]$ for $S$ together with all its nearest neighbours. At $x\in D$, split the sum according to the presence of a component containing $x$,
+\[
+ Z_D=Z_{D\setminus\{x\}}+
+   \sum_{\substack{x\in S\subseteq D\\ S\ \mathrm{connected}}}
+                      a_w(S) Z_{D\setminus N[S]} .
+\]
+Induction from $Z_\varnothing=1$ gives nonvanishing and
+$|Z_D/Z_{D\setminus\{x\}}-1|\le1/2$.
+Indeed, in the ratio each summand after the initial one costs at most $|a_w(S)|2^{5|S|}$ by removing the other sites of $N[S]$ one at a time and applying the induction hypothesis. The geometric sum with ratio $16\cdot128\cdot 2^5 e^{-99/2}$ is below $1/2$.
+
+Logarithms of successive ratios on the disk of radius $1/2$ about one define an analytic logarithm of $Z_D$ on $\Re w>1/2$, agreeing with the real one on the positive real interval there. Dividing by $|D|$ gives a uniformly bounded family. For real $w>1/2$, tile a large square by squares of side $m$. Removing terms between tiles changes the pressure per site by $O_{g,w}(1/m)$ by eigenvalue comparison. The remaining untiled fraction tends to zero at fixed $m$, and its log partition function is bounded by its size times $\log129$. Sending $m$ to infinity identifies the limsup and liminf. By normality and the identity theorem all analytic subsequential limits agree, proving analytic square-box pressure on this half-plane.
+
+\subsection{Absolute correlations and the free limit}
+For real $w\ge1/2$, conditional on the occupied set the density matrix factors over occupied components and blank sites. For every specified set $F$,
+\begin{equation}\label{dilute}
+             \Pr(F\text{ entirely occupied})\le e^{-10|F|}.
+\end{equation}
+A specified compatible family of components has probability at most the product of its activities, since the allowed exterior sum is at most $Z_D$. To cover $F$, successively choose the component of its first still uncovered site. Charge each choice an additional factor $e^{10|S|}$. The sum at each choice is bounded by
+$\sum_{m\ge1}(16\cdot128 e^{-99/2+10})^m<1$.
+Induction on the number of uncovered sites bounds the weighted sum by one. The chosen components have combined size at least $|F|$, proving \eqref{dilute}.
+
+Take two independent copies. Assigning each site of a simple $m$-site path to a covering copy and using \eqref{dilute} shows that the union of the occupied sets covers the path with probability at most $(2e^{-10})^m$. For disjoint supports $U_0,V_0$ and observables $O,Q$ on them, compare the expectations of $O^{(1)}Q^{(1)}$ and $O^{(1)}Q^{(2)}$. If the union does not connect the supports, swap copies on every union component touching $V_0$ and also on doubly blank sites of $V_0$. This is a weight-preserving involution. It swaps the conditional product densities there, exchanges the two copies of $Q$ and leaves $O^{(1)}$ fixed. The cancellation therefore applies also to observables off diagonal in the occupation basis.
+
+On the connection event bound the difference by twice the product of the norms. Counting at most $4^m$ paths from each starting site gives
+\begin{equation}\label{cov}
+ |\langle OQ\rangle-\langle O\rangle\langle Q\rangle|
+ \le 2\norm O\norm Q\, |U_0|
+ \sum_{m\ge\operatorname{dist}(U_0,V_0)}(8e^{-10})^m .
+\end{equation}
+The same argument compares a local observable in nested free boxes. Pad missing sites by blanks and swap union components meeting the support unless they reach the missing sites. Allowed swaps preserve the weights since a blank contributes no coupling. The remaining error is bounded by the same path sum with distance to the missing sites. It vanishes as the smaller box grows. A common larger box compares arbitrary exhaustions, and translation invariance follows by comparing translated boxes.
+
+For each fixed framed pair of tests the bounds \eqref{fixedmar} and \eqref{fixedjoint} are uniform in the exterior. Take the free limit before enlarging the tests. These finite measurement statistics suffice for Theorem~\ref{fixed}, without a density matrix on infinite half-planes.\hfill$\square$

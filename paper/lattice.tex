@@ -1,0 +1,89 @@
+\section{A fixed interaction on the square lattice}\label{lattice}
+
+A sequence of $L-1$ ordered moves in a bounded time interval has a factorial in its denominator. Its log cost is of order $L\log L$, enough to play the role of the small bond for a strip of width proportional to $\log L$. A thermal population of many moving particles could divide this trip into short pieces. We arrange that a strip measurement fixes their total number on its own side throughout the trace.
+
+\subsection{Local terms}
+Each site is either blank, with a single state, or occupied, with a classical label, a data qubit and a token qubit. The label consists of three bits (east link, north link, flip) and one of four roles (ordinary, lower lane, upper lane, inert). Inert and ordinary have identical rules. Thus the dimension is $1+8\cdot4\cdot2\cdot2=129$. All occupancy and label projections commute with the Hamiltonian. The following rules on their blocks specify operators on the whole lattice.
+
+\paragraph{Data and occupation.}
+Charge $100$ per occupied site and add $gP_i$ on its data qubit. For occupied neighbours, the western site's east bit enables a horizontal edge. The southern site's north bit enables a vertical edge. A lower lane site forbids the edge directly north of it and an upper lane site forbids the edge directly south of it, regardless of the bits. Each enabled edge contributes $(g/8)(P_i X_j+X_i P_j)$ on the data.
+
+\paragraph{Paired motion.}
+Use a unit plaquette only if both bottom sites have lower lane roles and both top sites have upper lane roles. In each row put $T_{\rm row}=\ket{01}\bra{10}$ on its two token qubits, ordered west to east. Put $U_{\rm row}=X$ on the western data qubit if its flip bit is set, and the identity otherwise. With $D_{\rm row}=T_{\rm row}U_{\rm row}$ the term is
+\begin{equation}\label{hop}
+       -D_{\rm low}\otimes D_{\rm up}
+       -D_{\rm low}^{\dagger}\otimes D_{\rm up}^{\dagger}.
+\end{equation}
+It has norm one on this block since the two token patterns are orthogonal. Other blocks have zero hopping.
+
+Every multisite term requires all its sites occupied. The same rule applies at every translate. The data part is positive by \eqref{patch}. Enabled plaquettes have distinct southwest corners, hence number at most $m$ in a sector with $m$ occupied sites. Its energies are at least $99m$. In particular the blank product state is the unique free-box ground state with gap at least $99$. Every label configuration is included in the Gibbs ensemble.
+
+\subsection{The two measurements}
+Take $s=2^j\to\infty$, $n=s^2$ and set
+\begin{equation}\label{scale}
+ L=s\lceil e^{Rs}/s\rceil,\qquad M=L/s,\qquad
+ N=Ls=Mn,\qquad T_*=L\log L .
+\end{equation}
+Then $T_*/N\to R$. Use columns $0,\ldots,L-1$ and the seam between rows $0$ and $1$. Each side tests a strip of depth $s$. Its yes projector imposes three conditions.
+
+\begin{enumerate}
+\item All sites are occupied. The row next to the seam is the corresponding lane and all other roles are ordinary. Enable data edges precisely inside the $M$ successive $s\times s$ squares. Set east and north bits exactly on internal edges pointing in these directions. Set flip bits only in the lane at columns $js$ for $0\le j<M$, the corner roots.
+\item There is one token at the rightmost lane site $L-1$. All other token qubits are zero.
+\item The data of every square pass the test $E_s$.
+\end{enumerate}
+
+The data projectors act in the specified label block. In a larger box surround the rectangle by a one-site exterior frame, including the two end columns and corners. Each test requires its own half of the frame blank. There is no frame between the lanes. For the bare free rectangle omit the frame entirely.
+
+\subsection{A return in a single marginal}\label{return}
+Fix only the tested strip's labels, occupation, half-frame blanks if present, spectator tokens off its lane and the number \emph{one} of tokens in its lane. These conditions define an invariant sector. The endpoint and high energies are imposed later in the trace. The role on this side alone forbids every data edge across the seam. A lower lane can hop only with the row above, an upper lane only with the row below. Blanks or free edges prevent escape at either end. Nothing has been fixed on the opposite side.
+
+On this sector the Hamiltonian is
+\begin{equation}\label{sector}
+   100N+g\sum_{j=0}^{M-1}K_s^{(j)}+H_{\rm rest}-W,\qquad
+   W=S+S^\dagger,\quad
+   S=\sum_{x=0}^{L-2}\ket{x+1}\bra x\otimes U_x\otimes C_x .
+\end{equation}
+The position ket locates the token. Here $U_x$ acts on the tested data by a root flip or the identity, and $C_x$ is a contraction on the entire remainder. In each opposite label block $C_x$ either performs the partner move or vanishes. The distinct target positions imply $S^\dagger S\le\id$. In particular a dense opposite lane creates no multiplicity factor. If instead we make the tested strip blank and retain the half-frame blanks, all its terms disappear, leaving exactly $H_{\rm rest}$. This other sector proves
+\begin{equation}\label{blank}
+                     Z\ge Z_{\rm rest}:=\Tr e^{-H_{\rm rest}} .
+\end{equation}
+
+Expand the numerator for side $A$ in $W$ over time one. A trace with the endpoint projector forces a walk from $L-1$ back to $L-1$. At length $\ell$ there are at most $2^\ell$ choices of directions. For each choice the trace on the rest has absolute value at most $Z_{\rm rest}$ by the Hölder estimate of Section~\ref{bond}. On a square where the walk traverses the root edge, all heat factors and flips are contractions, so its absolute trace with $E_s$ is at most $2^n$. If the root edge was untouched, the cost is at most $2^n e^{-ghn}$.
+
+To hit $j$ distinct root edges the walk reaches at least as far left as $L-js$. The return forces $\ell\ge2(js-1)$. At least $(M-1-\ell/(2s))_+$ squares therefore remain untouched, where $x_+=\max(x,0)$. Use \eqref{blank}, $2^Ne^{-100N}\le1$, and the ordered simplex volume to obtain
+\begin{equation}\label{returnbound}
+ p_A\le\sum_{\ell\ge0}\frac{2^\ell}{\ell!}
+          \exp\!\left[-ghn\left(M-1-\frac{\ell}{2s}\right)_+\right].
+\end{equation}
+For large $s$, $ghn=4Rs^2\ge 2s\log L$. Thus the exponential factor is at most $L^{-2(L-s)+\ell}$, also when this last quantity exceeds one. Sum the exponential series and repeat on side $B$ to get
+\begin{equation}\label{fixedmar}
+     p_A,p_B\le L^{-2(L-s)}e^{2L}=\exp[-2T_*+o(T_*)].
+\end{equation}
+This estimate allows arbitrary labels, token numbers and quantum states in the partner trace.
+
+\subsection{A common passage for the joint event}\label{passage}
+Now take both label patterns and the full blank frame when present. In the active rectangle let $i$ be the vector with both tokens at zero, all other tokens absent and all data in their vacua. Let $f_*$ have both tokens at $L-1$ and the product of the vectors $\phi$ of Lemma~\ref{patchlem} on all squares, reflected between the sides. Write $H_{\rm in}$ for the Hamiltonian of this block, including occupancy charges.
+
+Consider the matrix element of $e^{-H_{\rm in}/2}$ from $i$ to $f_*$. Every allowed path is a synchronized walk. The minus signs in \eqref{hop} cancel the signs in the exponential expansion. After removing $e^{-100N}$, the path contributes the square of a real one-side amplitude for each choice of times, even if it steps backwards. This argument needs no entrywise sign condition on the heat kernels.
+
+Keep the monotone path of $L-1$ rightward moves, all in the final interval of length $1/g$. It flips each square exactly once, including the last since $s\ge4$. Each vacuum stays fixed until its flip, then \eqref{matrix} applies with $u\le1$. Integration gives
+\begin{equation}\label{pass}
+ \langle f_*,e^{-H_{\rm in}/2}i\rangle
+ \ge e^{-100N}\frac{g^{-(L-1)}}{(L-1)!}
+                 (e^{-2n}2^{-12n})^{2M}.
+\end{equation}
+The square of this number contributes to the unnormalized probability because $f_*$ lies in the joint yes subspace.
+
+Let $D_*$ include the frame and write $Z_{\rm out}$ for the exterior partition function with terms across its boundary removed. These terms have total norm $O_g(L+s)$ and vanish on the tested block. The numerator thus gains exactly the factor $Z_{\rm out}$ for this contribution. For the denominator restore the crossing terms by eigenvalue comparison. Positivity of the isolated interior Hamiltonian gives
+\[
+             Z\le e^{O_g(L+s)}129^{\,2N+O(L+s)} Z_{\rm out}.
+\]
+For the bare rectangle take $Z_{\rm out}=1$ and omit the frame costs. Both bounds use the full Gibbs normalization. Squaring \eqref{pass} costs at most $2L\log L$ from the factorial. The remaining coefficient of $N$ is at most $200+8+48\log 2+2\log129<300$, and $L\log g+O_g(L+s)=o(T_*)$ at fixed $R$. Consequently
+\begin{equation}\label{fixedjoint}
+               \log p_{11}\ge-2T_*-300N-o(T_*).
+\end{equation}
+
+Together \eqref{fixedmar} and \eqref{fixedjoint} give \eqref{targets} with $C=300$. By \eqref{gain} and \eqref{choose} this proves the finite-size scaling in Theorem~\ref{fixed}. In either box $b=\Theta(L)$, counting all terms of the interaction before any labels are read. The finite tests in a square use only $s+1$ rows on each side.
+
+\paragraph{Other cut lengths.}
+The same estimates work in every sufficiently large square of side $D$. Choose the largest dyadic $s\le\log D/R$ and $L=s\lfloor(D-2)/s\rfloor$. The frame fits, $L\sim D$ and $R-o(1)\le\log L/s\le2R$. The inequality $ghn\ge2s\log L$ still holds. Substitution directly into \eqref{one} gives $\Omega(D\log D)$, since $T_*/N\ge R-o(1)$ and the coefficient of $T_*$ is positive. For odd $D$ the halves may differ by one row.

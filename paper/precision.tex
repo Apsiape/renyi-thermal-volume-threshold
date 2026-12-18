@@ -1,0 +1,58 @@
+\section{How much precision does the effect require?}\label{smooth}
+
+There are two ways to discount a very rare outcome. One can ask how often a measurement returns such a large likelihood ratio, or allow a small error in the state before computing the largest ratio.
+
+\subsection{Likelihood tails}
+For any finite measurement let $Y=\log(p_x/q_x)$ under $x\sim p$ as in \eqref{meas}. For $0<\eta<1$, Markov's inequality and Theorem~\ref{threshold} at $2-\eta$ give
+\begin{equation}\label{tail}
+       \Pr_\rho(Y\ge u)\le \exp[C_\eta b-(1-\eta)u].
+\end{equation}
+No exponent $c>1$ works across this class, even with an area coefficient chosen separately for each interaction. Indeed, choose $0<\delta<c-1$ and use Theorem~\ref{fixed} for order $2+\delta$. If the two binary tests satisfied such a bound, integrating the positive tail would give
+\[
+ \E_p e^{(1+\delta)Y}
+ \le 1+e^{Cb}\frac{1+\delta}{c-1-\delta}.
+\]
+This contradicts \eqref{one} and \eqref{gain} for these very tests. The argument leaves exponent one open.
+
+\subsection{Smoothing in trace distance}
+Let $F_\eps$ be the infimum of $\Dmax(\tau\Vert\tau_A\otimes\tau_B)$ over normalized states with $\norm{\tau-\rho}_1/2\le\eps$. For $G_\eps$ also require $\tau_A=\rho_A$ and $\tau_B=\rho_B$. For general comparisons of smoothed quantities see Ciganović, Beaudry and Renner \cite{ciganovic} and Regula, Lami and Datta \cite{regula}. Anshu et al.\ \cite{anshu} fix selected subsystems during smoothing, and Berta and Yao \cite{berta} study strong converse exponents with partial smoothing. Arad, Firanko and Jain \cite{arad} bound smoothed maximum information for maximally mixed ground spaces under projector approximation hypotheses. Here both the error metric and the marginal constraints enter the leading coefficients.
+
+\begin{thm}[Precision costs]\label{precision}
+For every $\eta>0$ and $0<\eps<1/2$,
+\begin{equation}\label{cost}
+ F_\eps\le C_\eta b+(1+\eta)\log(1/\eps),\qquad
+ G_\eps\le C_\eta b+(2+\eta)\log(1/\eps).
+\end{equation}
+The infima of the universal coefficients of $\log(1/\eps)$ are one and two respectively, allowing the boundary constant to depend on the local bounds and temperature.
+\end{thm}
+\begin{proof}
+Assume $b\ge1$ since a product state needs no adjustment. It suffices to consider $0<\eta<1$.
+
+\emph{Recomputed marginals.} On the purified sides take $v_i=u_i^a/S_a$ with $a=\eta/[2(1+\eta)]$. Mix $\proj{\Psi}$ at weight $1-\eps$ with the product of these two Schmidt-basis distributions at weight $\eps$. Each new marginal has probabilities $m_i=(1-\eps)u_i+\eps v_i$. The pure projector is dominated by their product up to the factor
+\[
+ \sum_i\frac{u_i}{m_i^2}
+ \le (1-\eps)^{-(1-\eta)}(S_a/\eps)^{1+\eta}
+                  \sum_i u_i^{\eta/2}.
+\]
+Indeed $m_i^2\ge[(1-\eps)u_i]^{1-\eta}[\eps v_i]^{1+\eta}$. The weighted product added to the state costs at most $1/\eps$ against the same reference because $m_i\ge\eps v_i$. Use \eqref{moment}, absorb constant factors into $e^{C_\eta b}$ and discard the copies. The trace distance moved is at most $\eps$.
+
+\emph{Exact marginals.} Set $\delta=\eps^2/4$ and choose $0<a<1$ so $2(1+a)/(1-a)\le 2+\eta$. Discard Schmidt terms with $u_i<t=(\delta/S_a)^{1/(1-a)}$. The discarded mass is at most $S_a t^{1-a}=\delta$. Scale the retained vector down to squared norm $1-\delta$, obtaining $\chi$. Relative to $U,V$ its marginal deficits $D_U,D_V$ are positive and each has trace $\delta$. The state
+\[
+                  \proj{\chi}+D_U\otimes D_V/\delta
+\]
+has exactly the original purified marginals. Normalizing the truncation first and then mixing shows its trace distance from $\proj{\Psi}$ is at most $\sqrt\delta+\delta\le\eps$. The repair term costs at most $1/\delta$ against $U\otimes V$, while the pure term costs at most
+$\sum_{u_i\ge t}1/u_i\le S_a t^{-1-a}$.
+Equation \eqref{moment} and partial trace give the second bound.
+
+\emph{Lower bounds.} On the bare fixed-interaction rectangles put $T=T_*$. For $\eps=e^{-2T-301N}$ any approximant retains at least half the lower bound on $p_{11}$ from \eqref{fixedjoint}. Its new single-side probabilities are at most $e^{-2T+o(T)}$ by \eqref{fixedmar}. Here $o(T)=o(N)$ at fixed $R$. Applying the product test gives $F_\eps\ge 2T-300N-o(T)$.
+
+Now take $\eps=e^{-T-301N}$. The matrix element in \eqref{coherence} changes by at most $2\eps$, retaining at least half its lower bound. If $\tau\le e^D\sigma$, positivity implies
+\[
+ |\langle f_*,\tau a\rangle|^2
+     \le\langle f_*,\tau f_*\rangle\langle a,\tau a\rangle
+     \le e^D\langle f_*,\sigma f_*\rangle.
+\]
+Thus $G_\eps\ge 2T-600N-o(T)$. This last lower bound only needs the reference kept fixed. In both cases $b=O(L)=o(T)$. Dividing by $\log(1/\eps)$ and taking the size limit gives lower bounds $(2R-300)/(2R+301)$ and $(2R-600)/(R+301)$ on the respective universal coefficients. Letting $R$ grow proves the infima.
+\end{proof}
+
+Attainment of either coefficient is a separate issue. At constant or inverse-polynomial trace tolerance the rectangles admit an area-cost approximant even with both marginals exact. For the one-bond example inverse-polynomial tolerance gives $O(\log v)$ by \eqref{cost}. These are existence bounds, independent of the computational cost of finding an approximant from a Hamiltonian.

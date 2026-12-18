@@ -1,0 +1,107 @@
+\section{Two squares joined by one weak bond}\label{bond}
+
+We need a local spin flip with some spectral weight at energies proportional to the area of a whole square. The weight can be exponentially small. The gain comes from letting the two sides use the same flip.
+
+\subsection{A high-energy projection}
+The growth argument draws on Bouch's trees for complex-time singularities \cite[\S\S5--7]{bouch}, the operator moments studied by Cao \cite{cao}, Tasaki's factorial-over-exponential counts at every size \cite{tasaki} and Pettinari's facilitated flips \cite[\S2.1]{pettinari}.
+
+On a dyadic square of side $s=2^j\ge4$, set $n=s^2$. Let $P=\proj{1}$ and $X$ be the bit flip. Use both orientations of every nearest-neighbour edge and put
+\begin{equation}\label{patch}
+ K_s=\sum_i P_i+\tfrac18\sum_{i\to j}P_i X_j,\qquad
+ \tfrac12\sum_i P_i\le K_s\le\tfrac32\sum_i P_i .
+\end{equation}
+Each $P_iX_j$ lies between $-P_i$ and $P_i$, and each site controls at most four neighbours. The inequalities hold on every subgraph. The vacuum $\Omega=\ket{0}^{\otimes n}$ is the unique ground vector and the gap is at least $1/2$. For a corner $r$ define
+\[
+ f=X_r\Omega,\qquad h=2^{-14},\qquad
+ E_s=\id_{[hn,\infty)}(K_s).
+\]
+
+\begin{lem}[One corner flip]\label{patchlem}
+We have $\norm{E_s f}\ge 2^{-12n}$. The real unit vector $\phi=E_s f/\norm{E_s f}$ satisfies, for every $u\ge0$,
+\begin{equation}\label{matrix}
+       \langle\phi,e^{-uK_s} f\rangle\ge e^{-2nu}2^{-12n}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Root a spanning tree at the top left, with coordinates starting at zero and increasing rightward and downward. In each quadrant use the same construction rooted at its own top left. For $a=s/2$ join the trees by
+\[
+ (a-1,0)\to(a,0),\qquad (0,a-1)\to(0,a),\qquad
+ (a,a-1)\to(a,a).
+\]
+Both outer axes are straight tree paths by induction. In the original quadrants only ancestors of the three attachment parents, including those parents, can have their subtree sizes increased. The three paths have at most $3a$ vertices in total. For the sum $F_s$ of the logarithms of all rooted subtree sizes this gives
+\[
+ F_1=0,\quad F_s\le4F_a+3a\log(s^2),\qquad
+ F_s/n\le 3\log 2\sum_{j\ge1} j/2^j=6\log 2 .
+\]
+Interleaving the independent orders of each vertex's child branches gives $n!e^{-F_s}$ orders with parents preceding children. Indeed the multinomial interleaving factor cancels the branch factorials and leaves $(n-1)!$ at the root.
+
+Starting with the root occupied, each order contributes at least $8^{1-n}$ to the all-ones coefficient of $K_s^{n-1} f$. All entries of $K_s$ are nonnegative, so using $n!\ge(n/e)^n$ gives
+\[
+       \norm{K_s^{n-1}f}\ge8^{1-n}n!64^{-n}
+                       \ge 2^{-11n}n^{n-1}.
+\]
+The part below the cutoff costs at most $(hn)^{n-1}$, a fraction at most $2^{14-3n}\le1/2$ of the last bound. The high part costs at most $(2n)^{n-1}\norm{E_s f}$. This proves the norm claim. Integrating $e^{-u x}$ against the spectral measure of $f$ above the cutoff and dividing by $\norm{E_s f}$ proves \eqref{matrix}, since $\norm{K_s}\le2n$. Reflection allows any corner.
+\end{proof}
+
+\subsection{The common probability estimate}
+For $\alpha>1$ retain only the yes-yes summand in \eqref{meas}. Then
+\begin{equation}\label{one}
+ \Imeas_\alpha\ge
+ \frac{\alpha}{\alpha-1}\log p_{11}-\log p_A-\log p_B .
+\end{equation}
+Suppose that for a size parameter $N\to\infty$ and $T/N\to R>0$,
+\begin{equation}\label{targets}
+ \log p_{11}\ge-2T-CN-o(T),\qquad
+ \log p_A,\log p_B\le-2T+o(T).
+\end{equation}
+It follows for both divergences that
+\begin{equation}\label{gain}
+ \liminf\frac{\Imeas_\alpha}{N}\ge
+ \frac{2(\alpha-2)R-\alpha C}{\alpha-1},
+\end{equation}
+where the right side tends to $2R-C$ at infinity. For both constructions take a positive integer $R$ and set $g=2^{16}R$, so $gh=4R$. The estimates hold for every such $R$. For positive growth at a chosen $\alpha>2$ it suffices to fix
+\begin{equation}\label{choose}
+        R>512\,\alpha/(\alpha-2)
+\end{equation}
+before taking sizes to infinity, with the fraction interpreted as one at infinity.
+
+\subsection{Proof of Theorem~\ref{weak}}
+Reflect two copies so their corners $r$ are adjacent. At $\beta=1$ take
+\[
+ H_0=g(K_s\otimes\id+\id\otimes K_s),\qquad
+ H=H_0-\lambda X_r\otimes X_r,\qquad \lambda=e^{-Rn}.
+\]
+Each side measures $E_s$. Ordered eigenvalue comparison leaves a gap at least $g/2-2\lambda>0$. The Gibbs variational principle applied to $\sigma$ gives
+\[
+ I(A:B)\le\Tr[(\sigma-\rho)(H-H_0)]\le2\lambda ,
+\]
+because the entropy increase is $I(A:B)$ and the expectation of $H_0$ is unchanged.
+
+We will repeatedly expand $e^{-\tau(H_0-W)}$ in ordered insertions of $W$. The term with $\ell$ insertions integrates
+\[
+ e^{-t_\ell H_0}W e^{-t_{\ell-1}H_0}\cdots W e^{-t_0 H_0}
+\]
+over $t_i\ge0$, $\sum_i t_i=\tau$, with $t_0$ determined by the other variables. Its simplex has volume $\tau^\ell/\ell!$. At $\tau=1$, Hölder with exponents $1/t_i$ for heat factors and infinity for interspersed contractions bounds the trace norm of their product by $Z_0=\Tr e^{-H_0}$. Zero intervals use exponent infinity.
+
+\paragraph{Each marginal.}
+In the expansion of $\Tr[(E_s\otimes\id)e^{-H}]$ the zeroth term divided by $Z_0$ is at most $2^ne^{-4Rn}$, since the one-square partition function is at least one. For the linear term, cycle the trace and commute the test past $H_0$. The resulting $(E_s\otimes\id)e^{-H_0}$ is positive, so the absolute linear contribution is at most $\lambda$ times the zeroth term. Bound the higher terms by Hölder. Since $Z\ge e^{-\lambda}Z_0$, this gives on either side
+\begin{equation}\label{weakmar}
+ p_A,p_B\le e^\lambda\big[(1+\lambda)2^n e^{-4Rn}
+                     +e^\lambda-1-\lambda\big]=O(e^{-2Rn}).
+\end{equation}
+The quadratic term allows the single-side detection itself to come from the bond.
+
+\paragraph{The coincidence.}
+The squared Hilbert--Schmidt norm of $(E_s\otimes E_s)e^{-H/2}$ gives
+\[
+ Zp_{11}\ge
+ \left|\langle\phi\otimes\phi,e^{-H/2}\Omega\otimes\Omega\rangle\right|^2.
+\]
+At every choice of insertion times the two reflected amplitudes are real and equal. Their product is a square, and each insertion contributes a positive factor $\lambda$. Thus we can keep just one insertion in the final time interval of length $1/g$. Up to the flip the vacuum is stationary. Afterwards \eqref{matrix} applies on both sides with $u\le1$. The amplitude is at least
+$\lambda g^{-1}e^{-4n}2^{-24n}$.
+Since $Z\le 4^n e^\lambda$,
+\begin{equation}\label{weakjoint}
+ \log p_{11}\ge-2Rn-(8+48\log 2+\log 4)n-2\log g-\lambda
+              \ge -2Rn-50n-O_R(1).
+\end{equation}
+Equations \eqref{weakmar} and \eqref{weakjoint} give \eqref{weakclaim} and \eqref{targets} with $T=Rn$, $N=n$, $C=50$. Here $v=2n$, $b=1$, and the geometric cut has length $s$. Equations \eqref{gain}--\eqref{choose} complete Theorems~\ref{weak} and~\ref{threshold}.\hfill$\square$

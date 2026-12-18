@@ -1,0 +1,130 @@
+\section{What a rare coincidence can tell us}\label{intro}
+
+Cut a sheet of spins in two. On each side measure whether the energy exceeds a high threshold. Write $p_A,p_B$ for the frequencies of yes and $p_{11}$ for the frequency of two yes answers. Pairing the left reading from one sample with the right reading from an independent sample gives frequency $p_Ap_B$. How large can
+\begin{equation}\label{lift}
+             \log\frac{p_{11}}{p_Ap_B}
+              =\log\frac{\Pr(A\text{ says yes}\mid B\text{ says yes})}{p_A}
+\end{equation}
+be in thermal equilibrium? This pointwise mutual information, or log lift, measures the change in the log probability of a single event.
+
+The ordinary area law gives a reason to expect a small answer. Replacing a Gibbs state by the product of its marginals preserves the mean energy on each side. Only terms crossing the cut can pay for the entropy gained. Wolf, Verstraete, Hastings and Cirac \cite[Eq.~(3)]{wolf} thus bound the mutual information by a constant times the boundary size. This bounds the \emph{average} log lift of any pair of local measurements. A single positive value can be much larger, even when the average tends to zero.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \node[font=\small\bfseries] at (2.05,2.42) {One weak bond};
+  \foreach \x in {0,2.24}{
+    \filldraw[draw=sea,fill=sea!6] (\x,0) rectangle ++(1.86,1.86);
+    \foreach \k in {1,...,4}{
+      \draw[sea!30] (\x+.372*\k,0)--++(0,1.86) (\x,.372*\k)--++(1.86,0);
+    }
+  }
+  \draw[rust,very thick] (1.86,1.86)--(2.24,1.86);
+  \foreach \x in {1.86,2.24}{\fill[rust] (\x,1.86) circle (2pt);}
+  \node at (.93,.93) [fill=sea!6] {$A$};
+  \node at (3.17,.93) [fill=sea!6] {$B$};
+  \node at (2.05,-.45) {Two $s\times s$ squares};
+  \begin{scope}[shift={(5.7,0)}]
+  \node[font=\small\bfseries] at (3.65,2.42) {Fixed local couplings};
+  \foreach \x in {0,...,7}{
+    \foreach \y in {0,1.01}{
+      \filldraw[draw=sea,fill=sea!6] (.91*\x,\y) rectangle ++(.85,.85);
+    }
+    \foreach \y in {.68,1.18}{\fill[rust] (.91*\x+.11,\y) circle (1.8pt);}
+  }
+  \draw[black!60,densely dashed] (-.18,.93)--(7.4,.93);
+  \foreach \y in {.68,1.18}{
+    \draw[rust,thick,->] (.11,\y)--(7.08,\y);
+    \filldraw[fill=white,draw=rust,thick] (2.31,\y) circle (3pt);
+  }
+  \node at (3.65,-.45) {Two $L\times s$ strips along the cut};
+  \end{scope}
+\end{tikzpicture}
+\caption{How the two sides share a rare event. Left, one bond can flip the two corner spins together. Right, a pair of tokens (open circles) can advance only together, flipping spins at successive corners (dots). The arrows describe a term in an equilibrium expansion in imaginary time. Each side tests all its squares for high energy.}\label{fig:cuts}
+\end{figure}
+
+Scalet, Alhambra, Styliaris and Cirac \cite[\S\S2.2--2.3, Eq.~(4)]{scalet} formulate the strongest comparison as the least $D$ with $\rho_{AB}\le e^D\rho_A\otimes\rho_B$. They prove area laws for commuting terms, finite-range chains and sufficiently high temperatures \cite[Theorems~1--3]{scalet}. In their discussion of $I_\infty$ they ask whether “singularities in it appear at phase transition points or an area law holds with full generality” \cite[\S6, p.~6]{scalet}. The right-hand construction in Figure~\ref{fig:cuts} disproves the unrestricted area law. Its pressure is analytic near the working temperature. The behavior of $I_\infty$ at phase transitions is a separate question.
+
+\subsection{Quantities and results}
+Let $H=\sum_j h_j$ act on $v$ spins of local dimension at most $d$. Each term has norm at most $J$, acts on at most $k$ sites, and each site belongs to at most $z$ terms. We fix these bounds and $0<\beta<\infty$. For a partition $A|B$ let $b$ count terms meeting both sides in the full Hamiltonian. The number of sites on the $A$ side in these terms lies between $b/z$ and $kb$. We report geometric length separately. Put
+\[
+    Z=\Tr e^{-\beta H},\qquad \rho=e^{-\beta H}/Z,\qquad
+    \sigma=\rho_A\otimes\rho_B .
+\]
+All logarithms are natural. For $0<\alpha<\infty$, $\alpha\ne1$, use
+\begin{align}
+ \Imeas_\alpha&=\sup_{\mathcal M}\frac{1}{\alpha-1}
+           \log\sum_x p_x^\alpha q_x^{1-\alpha},
+      \qquad p=\mathcal M(\rho),\quad q=\mathcal M(\sigma), \label{meas}\\
+ \Itil_\alpha&=\Dtil_\alpha(\rho\Vert\sigma)
+ =\frac{\alpha}{\alpha-1}\log\norm{
+ \sigma^{-(\alpha-1)/(2\alpha)}\rho\,\sigma^{-(\alpha-1)/(2\alpha)}}_\alpha . \label{sand}
+\end{align}
+The supremum runs over all finite positive operator-valued measurements, including joint ones. The Schatten expression uses singular values also below one. At one take measured and ordinary relative entropy, respectively, with $I(A:B)=D(\rho\Vert\sigma)$. At infinity both give
+\[
+ I_\infty=\Dmax(\rho\Vert\sigma)=\log\min\{c:\rho\le c\sigma\}.
+\]
+Every effect respects the inequality, and rank-one tests detect its failure. The lower bounds below need only a binary measurement on each side.
+
+The dividing line for growth proportional to the number of spins is exact.
+\begin{mainthm}[Volume threshold]\label{threshold}
+For measured and sandwiched Rényi mutual information the bounds in Table~\ref{tab:orders} hold uniformly at each fixed order. Along families with $b=o(v)$, growth of order $v$ is possible if and only if $2<\alpha\le\infty$. Nearest-neighbour qubits in two dimensions suffice.
+\end{mainthm}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Order & Upper bound & What happens when $b=o(v)$\\
+\midrule
+$0<\alpha<2$ & $C_\alpha b$ & Interacting pairs attain area order.\\
+$\alpha=2$ & $C_t b+tK v$ for every $0<t<1$ & Subvolume. A strict area law is open.\\
+$2<\alpha\le\infty$ & $K v$ & Both examples attain volume order.\\
+\bottomrule
+\end{tabular}
+\caption{The reference is the product of the actual marginals. Constants may depend on the local bounds and temperature. At two the coefficient $C_t$ can diverge as $t$ decreases.}\label{tab:orders}
+\end{table}
+
+The shortest example has just one term across the cut.
+\begin{mainthm}[A weak bond]\label{weak}
+For every positive integer $R$ there are two $s\times s$ qubit squares, $s=2^j\ge4$, $n=s^2$, with fixed bulk couplings and one bond of strength $\lambda=e^{-Rn}$ between them. At $\beta=1$, separate energy tests give
+\begin{equation}\label{weakclaim}
+ I(A:B)\le 2\lambda,\qquad
+ \log\frac{p_{11}}{p_Ap_B}\ge(2R-50)n-O_R(1).
+\end{equation}
+The ground state is nondegenerate with a uniform gap. For each $\alpha>2$, including infinity, sufficiently large fixed $R$ gives $\Theta(n)$ for both measures.
+\end{mainthm}
+
+For $R>25$ the lift therefore grows exponentially. The conditional odds divided by the prior odds equal the lift times $(1-p_A)/(1-p_{11}/p_B)$, a factor at least one once the lift exceeds one. The two bits do not transmit a long message. Almost every sample misses the event.
+
+The size dependence of the bond can be removed.
+\begin{mainthm}[A fixed interaction]\label{fixed}
+For each $2<\alpha\le\infty$ there is a fixed translation-invariant interaction on $\Z^2$ with rational site, edge and unit-plaquette terms and local dimension $129$. At $\beta=1$ both measures are $\Theta(Ls)$ across the length-$L$ seam of a sequence of $L\times 2s$ free rectangles, $s=\Theta(\log L)$. In squares of side $2L$ the same strips with a one-site outer frame witness $\Omega(L\log L)$ across the central cut, also as finite tests in the infinite free-boundary limit. The interaction has a unique product ground state in finite free boxes, a uniform gap, exponential clustering uniform in these boxes, and pressure analytic near $\beta=1$.
+\end{mainthm}
+
+The rectangle has $2Ls$ sites. The containing square has $4L^2$ sites and a cut of length $2L$. The bound beats area scaling in that square and leaves square-volume growth open. The interaction may depend on the target order and works for every larger order. Its many conserved local labels permit a precise choice of the two strips by measurement. Their full probability enters the bound.
+
+\subsection{Why the exponent changes}
+
+If $p_A,p_B,p_{11}$ are all close to $p\ll1$, the coincidence contributes about $p^{2-\alpha}$ to \eqref{meas}. Scalet et al.\ already exhibit this power for classical bits, as well as the pure-state entropy indices and purification-rank estimates \cite[\S4 and Appendices C.4--C.5]{scalet}. Making a single classical bit arbitrarily rare by increasing its energy would change the local bounds. Our squares instead have a high-energy band that a single local flip can reach with exponentially small amplitude. A common flip can reach both bands at once.
+
+The main difficulty is to bound each marginal in the coupled state. In the fixed interaction, to obtain the joint event it suffices to follow one ordered sequence of synchronized hops. In a marginal trace the token on the tested side must return to its endpoint. A short walk leaves many squares to be excited by thermal fluctuations alone. This forces a large cost even when the partner can supply arbitrarily many tokens. Multiplication of the two marginal probabilities charges for two returns.
+
+For the converse, purify the state by copying each spin on its own side. All strictly positive moments of the Schmidt probabilities cost at most an exponential in the boundary size. The moment needed for \eqref{sand} has exponent $(2-\alpha)/\alpha$. Its approach to zero explains why a different argument is needed at two.
+
+\paragraph{Reading guide.}
+Section~\ref{upper} proves the upper bounds. Readers interested in the counterexample can start at Section~\ref{bond} and use its spectral lemma as a black box. Section~\ref{lattice} fixes the interaction and Section~\ref{cluster} treats its thermodynamic limit. Sections~\ref{referencesec} and~\ref{smooth} ask what changes when the reference, divergence or precision is changed. Section~\ref{discuss} compares correlation bounds and lists the remaining questions.
+
+\subsection{Boundary perturbations and actual marginals}\label{antecedents}
+
+The closest antecedent is Pettinari \cite[Eq.~(2), Theorem~1.2 and \S2.1]{pettinari}. His two-site operator is already $P_iX_j+X_iP_j$. Using dyadic square trees and an exterior site that initiates growth, he obtains an exponentially larger all-up probability than in the isolated square. We add an on-site number term, change the tree attachments and extract a high-energy spectral projection. His example illustrates the importance of the reference.
+
+Indeed, let $A$ be his square, $B$ the single added site, and $F,G$ the respective all-up events. His finite-volume estimate \cite[p.~8]{pettinari} gives $p_A(F)\ge e^{c|A|}/Z_A$ along sufficiently large squares for suitable fixed parameters and $c>0$. Here $Z_A$ is the isolated partition function. The joint all-up vector has energy zero, so $p(F,G)=1/Z_{AB}$. The added terms have bounded total norm, whence $Z_{AB}/Z_A=e^{O(1)}$ and $p_B(G)\ge e^{-O(1)}$ by Lemma~\ref{floor}. Thus we obtain
+\[
+             \log\frac{p(F,G)}{p_A(F)p_B(G)}
+                         \le -c|A|+O(1).
+\]
+The sign is reversed. In fact pinching in a basis of $B$ gives
+$\rho\le d_B\,\rho_A\otimes\id_B$ for $d_B=\dim\mathcal H_B$, since each diagonal block is bounded by their sum. The same marginal lower bound gives $I_\infty=O(1)$ on this one-site cut.
+
+Wesle \cite[Theorem~2.1 and \S3]{wesle} obtains failure of regularity even with a unique equilibrium KMS state. His translation-invariant spin-one model uses a large field, weighted occupation conservation and branching from a boundary. The relative entropy for an empty region differs extensively from the isolated thermodynamic prediction. The inverse temperature can be small while its product with the field is large. Scandi and Alhambra \cite[Remark~5 and pp.~62--63]{scandi} find a divergent max-relative entropy between a locally rotated thermal state and the original state in a long-range chain, and discuss implications for multiplicative area laws. Here both marginals come from the same Gibbs state.

@@ -1,0 +1,52 @@
+{
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2025",
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/README.md",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/audit.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/check.cjs",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/crosscheck.cjs",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/audit.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/check.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/crosscheck.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/verify.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/verify.py",
+      "usage": "ignore"
+    }
+  ]
+}

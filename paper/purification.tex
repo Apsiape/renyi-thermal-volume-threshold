@@ -1,0 +1,103 @@
+\section{The area bound below two}\label{upper}
+
+Write $\Psi$ for the vectorization of $\sqrt\rho$ in a product basis. It has norm one. Group the copied spins $A',B'$ with their originals and let $u_i>0$ be the nonzero squared Schmidt coefficients across $AA'|BB'$. Write $U,V$ for the respective reduced density matrices. The partial trace over $A'B'$ takes $\proj{\Psi}$ to $\rho$ and $U\otimes V$ to exactly $\sigma$.
+
+Kuwahara, Alhambra and Anshu \cite[Theorems~1, 6 and \S VI]{kaa} develop the purification and Schmidt-tail approach, with especially strong temperature bounds in one dimension. Here the temperature is fixed. We need every positive moment at a cost independent of system size per crossing term. We prove this by collecting terms with the same sets of interaction indices before taking small powers.
+
+\begin{lem}[Schmidt moments]\label{mom}
+For every $a>0$ there is a constant $C_a$ depending only on $a$ and the local and temperature bounds such that
+\begin{equation}\label{moment}
+                  S_a:=\sum_i u_i^a\le e^{C_a b}.
+\end{equation}
+\end{lem}
+\begin{proof}
+When $b=0$ the state factorizes. Assume $b\ge1$ and put $G=\beta H=G_0+W$, where $W$ is the sum of the crossing terms after rescaling, $G_0=G_A+G_B$, and $J_0=\beta J$. Unsubscripted norms are operator norms.
+
+\emph{A short time interval.} Fix $0<p<1$. We claim that for all sufficiently small $t>0$,
+\begin{equation}\label{short}
+ F(t)=e^{tG_0}e^{-tG}=\sum_i A_i\otimes B_i,\qquad
+ \sum_i(\norm{A_i}\norm{B_i})^p\le e^{c_p b}.
+\end{equation}
+Write $F(t)=\sum_{m\ge0}t^m C_m/m!$. Differentiating gives
+\[
+ C_0=\id,\qquad C_{m+1}=[G_0,C_m]-C_m W.
+\]
+Expand recursively, keeping a commutator with an individual term as one operation. A word after $j$ steps acts on at most $kj$ sites. The next nonzero operation has at most $zkj$ choices of internal commutator and $b$ choices of right multiplication. Each increases the norm by a factor at most $2J_0$. For $h_0=\max(1,zk)$, the sum of the norm bounds at order $m$, including the Taylor coefficient, is at most
+\begin{equation}\label{words}
+ \frac{(2J_0t)^m}{m!}\prod_{j=0}^{m-1}(b+zkj)
+ \le (2J_0h_0t)^m \binom{b+m-1}{m}
+ \le 2^b(4J_0h_0t)^m .
+\end{equation}
+
+Join interaction indices whose supports overlap. This graph has degree at most $h_0$. Augment the set of indices of each surviving word by all $b$ crossing indices, the roots. Each component of the resulting set contains a root, because every commutator attaches to an earlier index. A set of size at most $b+m$ of this kind has an encoding by at most $h_0(b+m)$ bits. Explore from the known roots in fixed order and record membership for each previously unexamined neighbour of an included vertex. The exploration reaches every member. This gives at most $2^{h_0(b+m)+1}$ sets.
+
+Sum the words in each group at fixed $m$. Its norm is bounded by \eqref{words}, and its support has at most $k(b+m)$ sites. Expanding the group in matrix units on its $A$ sites gives at most $d^{2k(b+m)}$ products. Each corresponding block on $B$ has norm at most the group norm. Thus for $D_0=2^{h_0}d^{2k}$ the sum in \eqref{short} is at most
+\[
+            2(D_0\,2^p)^b \sum_{m\ge0}
+                       [D_0(4J_0h_0t)^p]^m .
+\]
+Take the geometric ratio at most $1/2$. This proves \eqref{short} and absolute convergence. The grouping is what avoids counting every ordering separately after taking a power below one.
+
+\emph{Concatenation.} Choose a fixed integer $r$ large enough that $t=1/(2r)$ works. Expand
+$e^{-G/2}=(e^{-tG_0}F(t))^r$.
+Every summand is a product across the cut since $e^{-tG_0}$ is. Give each heat factor Schatten exponent $2r$ and all other factors exponent infinity. Hölder's inequality bounds the Hilbert--Schmidt norm of a chosen summand by
+\[
+     \norm{e^{-tG_0}}_{2r}^{\,r}\prod_{j=1}^r\norm{A_{i_j}}\norm{B_{i_j}}
+       =\sqrt{Z_0}\prod_{j=1}^r\norm{A_{i_j}}\norm{B_{i_j}},
+       \qquad Z_0=\Tr e^{-G_0}.
+\]
+Ordered eigenvalues move by at most $\norm W$ upon adding $W$. In particular $Z_0/Z\le e^{J_0 b}$. After vectorizing and dividing by $\sqrt Z$, the product vectors in the sum for $\Psi$ have lengths $w_i$ satisfying
+$\sum_i w_i^p\le \exp[(r c_p+p J_0/2)b]=:S$.
+
+\emph{Schmidt tail.} Sort these lengths in decreasing order, so $w_i\le(S/i)^{1/p}$. The first $j$ vectors give a rank-at-most-$j$ approximation with Euclidean error at most
+$S^{1/p}p j^{1-1/p}/(1-p)$ by the integral test. The next Schmidt amplitude is at most that error by singular-value approximation. With $q=2a$ choose $p=q/(q+2)$. Raising the bound to power $q$ gives exponent $-2$ on $j$. Sum over $j\ge1$ and use one for the leading amplitude. This proves \eqref{moment}.
+\end{proof}
+
+\subsection{Discarding the copies}
+On Schmidt pair $ii$ the product $U\otimes V$ has eigenvalue $u_i^2$. The operator inside the sandwich of the pure state has rank one, giving
+\begin{equation}\label{pure}
+ \Dtil_\alpha(\proj{\Psi}\Vert U\otimes V)
+       =\frac{\alpha}{\alpha-1}\log\sum_i u_i^{(2-\alpha)/\alpha}.
+\end{equation}
+For $1<\alpha<2$ apply data processing under partial trace and then under measurement \cite[Theorem~6]{beigi}. Inverse powers of singular references act on their support. Equivalently, restrict the input space to that support and approximate the input there by mixing in a vanishing amount of the normalized reference. Equations \eqref{moment} and \eqref{pure} give
+$\Imeas_\alpha\le\Itil_\alpha\le C_\alpha b$. Monotonicity in order, classically for each measurement and for the sandwich by \cite[Theorem~7]{ml}, covers all smaller positive orders and the limit at one. This avoids any need for data processing below order $1/2$.
+
+For sharpness of the area order, put identical nonproduct classical Ising dimers on disjoint crossing edges and add independent spins in the bulk. Reading the classical basis gives the sum of the strictly positive single-pair divergences.
+
+\subsection{What remains at two}
+At $\alpha=2$ the sum in \eqref{pure} counts Schmidt rank. We can instead use that a thermal marginal has a smallest eigenvalue controlled by the number of spins it contains.
+
+\begin{lem}[Marginal lower bound]\label{floor}
+For a region $C$ of $m$ sites with Hilbert space dimension $D_C$,
+\[
+             \rho_C\ge D_C^{-1} e^{-2\beta Jzm}\id_C .
+\]
+\end{lem}
+\begin{proof}
+Deleting all terms meeting $C$ costs at most $Jzm$ in operator norm. Let $E_j$ and $\ket j$ be the eigenvalues and eigenvectors of the remaining Hamiltonian on the complement. For every unit vector $a$ on $C$, scalar Jensen in the spectral measure gives
+$\bra{a,j} e^{-\beta H}\ket{a,j}\ge e^{-\beta(E_j+Jzm)}$.
+Sum over $j$ and use $Z\le e^{\beta Jzm}D_C\sum_j e^{-\beta E_j}$ by eigenvalue comparison.
+\end{proof}
+
+Thus $\log\norm{\sigma^{-1}}\le Kv$ with $K=2\log d+2\beta Jz$, and $I_\infty\le Kv$. Write $X_\alpha$ for the operator in \eqref{sand}. For $1<\alpha<2$,
+$X_2=\sigma^{-y}X_\alpha\sigma^{-y}$ with $y=(2-\alpha)/(4\alpha)$. Removing both extra powers by operator norms and using $\norm{X_\alpha}_2\le\norm{X_\alpha}_\alpha$ gives
+\begin{equation}\label{interpolate}
+ \Itil_2\le \frac{2(\alpha-1)}{\alpha}\Itil_\alpha
+               +\frac{2-\alpha}{\alpha}Kv .
+\end{equation}
+Divide by $v$, take the upper limit for $b=o(v)$ and only then send $\alpha$ up to two. The constants below two need no uniformity. This proves the upper bounds of Theorem~\ref{threshold}.
+
+In fact the volume penalty can be confined to the smaller side.
+\begin{prop}\label{small}
+Let $m=\min(|A|,|B|)$. For every $0<t<1$,
+$\Imeas_2\le\Itil_2\le C_t b+tKm$.
+\end{prop}
+\begin{proof}
+Take $|A|=m$, $D_A=\dim\mathcal H_A$. Use $U^{1-t}\otimes V$ as reference in the purification. Scaling the reference shifts the divergence by a constant, so data processing still applies. The pure cost is $2\log S_{t/2}$ by the same rank-one calculation. For $a$ a unit vector, concavity in each spectral measure followed by concavity over a basis of $A'$ gives
+\[
+ \bra a\Tr_{A'}U^{1-t}\ket a
+ \le D_A^t\bra a\rho_A\ket a^{1-t}
+ \le (D_A/\lambda_{\min}(\rho_A))^t\bra a\rho_A\ket a .
+\]
+By Lemma~\ref{floor} the discarded reference is bounded above by $e^{tKm}\sigma$. At order two increasing a positive reference decreases the divergence. Indeed if $0<Q\le Q'$, then $\norm{(Q')^{-1/4}Q^{1/4}}\le1$ by monotonicity of the square root, so the new sandwich is obtained by left and right contractions. Applying this comparison and \eqref{moment} proves the result.
+\end{proof}

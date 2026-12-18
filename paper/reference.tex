@@ -1,0 +1,72 @@
+\section{Changing the reference or the divergence}\label{referencesec}
+
+In \eqref{lift} the independent sample has exactly the same single-side frequencies as the joint sample. A variational product reference can assign the rare outcomes much greater weight. We quantify the difference before considering other divergences.
+
+\subsection{One or two adjustable factors}
+Scalet et al.\ distinguish optimization over the second factor \cite[after Eq.~(6)]{scalet}. Burri \cite[Remark~9, Eqs.~(3.44)--(3.46)]{burriP} compares the pure-state formulas and studies the operational meaning of double minimization \cite{burriO}. For thermal states the Schmidt moments give the following consequences.
+
+\begin{prop}\label{opt}
+For each finite $\alpha>1$,
+$\inf_{\tau_B}\Dtil_\alpha(\rho\Vert\rho_A\otimes\tau_B)\le C_\alpha b$.
+At infinity the singly minimized quantity is $o(v)$ if $b=o(v)$. With both factors free there exist density matrices $\omega_A,\omega_B$ such that
+\begin{equation}\label{dom}
+               \rho\le e^{Cb}\,\omega_A\otimes\omega_B .
+\end{equation}
+The bounds also hold for measured divergence with the corresponding optimizations.
+\end{prop}
+\begin{proof}
+Leave the first purified marginal $U$ unchanged and use on the second side the distribution $w_i=u_i^{1/(2\alpha-1)}/S_{1/(2\alpha-1)}$ in the Schmidt basis. The pure cost is
+\[
+  \frac{\alpha}{\alpha-1}\log\sum_i u_i(u_iw_i)^{-(\alpha-1)/\alpha}
+       =\frac{2\alpha-1}{\alpha-1}\log S_{1/(2\alpha-1)}.
+\]
+Apply \eqref{moment} and discard the copies. For the max bound mix the chosen second reference half and half with the normalized identity on $BB'$ before discarding. This costs at most $\log 2$ in the pure formula. The resulting reference $\gamma=\rho_A\otimes\tau_B$ has $\log\norm{\gamma^{-1}}\le Kv+\log2$ by Lemma~\ref{floor}. Removing the remaining inverse powers and bounding the operator norm by the Schatten $\alpha$-norm gives
+\[
+ \Dmax(\rho\Vert\gamma)
+ \le\frac{\alpha-1}{\alpha}\Dtil_\alpha(\rho\Vert\gamma)
+               +\frac1\alpha\log\norm{\gamma^{-1}} .
+\]
+Minimize on the left, divide by $v$, take the upper limit and then let $\alpha\to\infty$.
+
+If both factors are adjustable, take the same weights $w_i=u_i^{1/3}/S_{1/3}$ on each side. Conjugating the pure projector by the inverse square root of this product on its support gives norm $\sum_i u_i/w_i^2=S_{1/3}^3$. Partial trace preserves domination. This proves \eqref{dom} by \eqref{moment}, and measurements preserve the same inequality.
+\end{proof}
+
+At order three Theorem~\ref{weak} thus gives $\Theta(n)$ with the actual product and $O(1)$ after double minimization. Theorem~\ref{fixed} gives $\Theta(L\log L)$ versus $O(L)$ on the rectangles. In particular the product infimum in Lenggenhager et al.\ \cite[v1, Eq.~(27)]{leng} cannot in general replace the actual product in their Eq.~(9a). This separation concerns the identity between the expressions. Their numerical examples concern critical ground states. A strict area bound with just one free factor at infinity remains undecided here.
+
+\subsection{A two-parameter comparison}
+Kudler-Flam, Nie and Vijay \cite{kudler} and Lenggenhager et al.\ \cite[pp.~14--15]{leng} study two-parameter Rényi probes. The line below occurs already in the latter's critical-state analysis. We use $r$ for the second parameter to distinguish it from the incidence bound. For finite $\alpha>1$ take the data-processing range \cite[Theorem~1.1]{zhang}
+\[
+ \max\{\alpha/2,\alpha-1\}\le r\le\alpha,\qquad
+ x=(\alpha-1)/r,\qquad
+ I_{\alpha,r}=\frac1{\alpha-1}\log\Tr
+       \big(\sigma^{-x/2}\rho^{\alpha/r}\sigma^{-x/2}\big)^r .
+\]
+
+\begin{thm}\label{two}
+For $x<1/2$ one has $I_{\alpha,r}=O_{\alpha,r}(b)$. At equality $I_{\alpha,r}=o(v)$ when $b=o(v)$. For $x>1/2$ both the weak-bond squares and the fixed-interaction rectangles realize $\Theta(v)$ for sufficiently large fixed $R$.
+\end{thm}
+\begin{proof}
+On the purification the trace is $(\sum_i u_i^{1-2x})^r$. Equation \eqref{moment} and data processing prove the first assertion. At equality $r=2(\alpha-1)$ and $\alpha\le2$. Use \eqref{interpolate} when $\alpha=2$. Otherwise decrease $\alpha$ slightly to $\alpha'>r$ with $r$ fixed, staying in range. Since $\rho^{\alpha/r}\le\rho^{\alpha'/r}$, ordered eigenvalue comparison and removal of the extra inverse powers give
+\[
+ (\alpha-1)I_{\alpha,r}
+       \le(\alpha'-1)I_{\alpha',r}+(\alpha-\alpha')Kv .
+\]
+Indeed $s_i(AXB)\le\norm A\norm B\,s_i(X)$ for singular values, so the estimate applies also for $r<1$. Take the size limit as in \eqref{interpolate}. The same eigenvalue floor and $\Tr\rho^\alpha\le1$ give $I_{\alpha,r}\le Kv$ throughout the range.
+
+For the lower bound keep a matrix element of the density matrix itself. On the bare rectangle take $a=i$ and $f_*$ as in Section~\ref{passage}, $T=T_*$ and $N=Ls$. On the two squares use $a=\Omega\otimes\Omega$, $f_*=\phi\otimes\phi$, $T=Rn$ and $N=n$. In both cases
+\begin{equation}\label{coherence}
+ |\langle f_*,\rho a\rangle|\ge e^{-T-300N-o(T)},\qquad
+ \langle f_*,\sigma f_*\rangle\le p_Ap_B\le e^{-4T+o(T)}.
+\end{equation}
+For the first inequality repeat the single path or insertion at time \emph{one}, keeping the moves in the final $1/g$. In \eqref{pass} the occupation factor becomes $e^{-200N}$, and division by $Z$ costs at most $129^{2N}$. The factorial now occurs once. For the two squares divide the single-insertion bound by $4^n e^\lambda$. For the second inequality $f_*$ is a product vector in the two yes spaces.
+
+Test the largest eigenvalue of the operator inside the trace on the normalization of $\sigma^{x/2}f_*$. Its Rayleigh quotient satisfies
+\[
+ \frac{\langle f_*,\rho^{\alpha/r}f_*\rangle}
+      {\langle f_*,\sigma^x f_*\rangle}
+ \ge\frac{|\langle f_*,\rho a\rangle|^2}{\langle f_*,\sigma f_*\rangle^x}.
+\]
+Indeed $\alpha/r\le2$ implies $\rho^{\alpha/r}\ge\rho^2$, and $0<x\le1$ allows scalar Jensen in the denominator. The log quotient is at least $(4x-2)T-600N-o(T)$. Take $R>600/(4x-2)$ and retain this eigenvalue to power $r$ in the trace.
+\end{proof}
+
+The Petz case $r=1$ has threshold $3/2$ in its data-processing range. At order $7/4$ the same thermal states can therefore give extensive Petz information while every single-copy measurement gives at most area order. Double minimization also bounds the entire displayed family by $Cb$. Indeed if $\rho\le c\omega$ with $c>1$, the channel preparing $\rho$ or $(c\omega-\rho)/(c-1)$ maps the binary laws $(1,0)$ and $(1/c,1-1/c)$ to $\rho$ and $\omega$. Apply data processing to their divergence $\log c$ and use \eqref{dom}. For $c=1$ the states coincide.
